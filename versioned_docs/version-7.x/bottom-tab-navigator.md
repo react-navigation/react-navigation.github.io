@@ -391,37 +391,15 @@ Style object for the tab item container.
 
 Style object for the tab bar. You can configure styles such as background color here.
 
-To show your screen under the tab bar, you can set the `position` style to absolute:
+To show your screen under the tab bar, use [`tabBarTransparent`](#tabbartransparent) instead of setting the `position` style to absolute.
 
-<ConfigTabs>
-<TabItem value="static">
+#### `tabBarTransparent`
 
-```js
-createBottomTabNavigator({
-  screenOptions: {
-    tabBarStyle: { position: 'absolute' },
-  },
-  screens: {
-    // ...
-  },
-});
-```
+Whether the tab bar is transparent. Defaults to `false`.
 
-</TabItem>
-<TabItem value="dynamic">
+When set to `true`, the tab bar is positioned absolutely over the screen content and has a transparent background.
 
-```js
-<Tab.Navigator
-  screenOptions={{
-    tabBarStyle: { position: 'absolute' },
-  }}
->
-```
-
-</TabItem>
-</ConfigTabs>
-
-You also might need to add a bottom margin to your content if you have an absolutely positioned tab bar. React Navigation won't do it automatically. See [`useBottomTabBarHeight`](#usebottomtabbarheight) for more details.
+You will also need to add a bottom padding to your content. React Navigation won't do it automatically. See [`useBottomTabBarHeight`](#usebottomtabbarheight) for more details.
 
 #### `tabBarBackground`
 
@@ -439,7 +417,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 createBottomTabNavigator({
   screenOptions: {
-    tabBarStyle: { position: 'absolute' },
+    tabBarTransparent: true,
     tabBarBackground: () => (
       <BlurView tint="light" intensity={100} style={StyleSheet.absoluteFill} />
     ),
@@ -461,7 +439,7 @@ import { StyleSheet } from 'react-native';
 
 <Tab.Navigator
   screenOptions={{
-    tabBarStyle: { position: 'absolute' },
+    tabBarTransparent: true,
     tabBarBackground: () => (
       <BlurView tint="light" intensity={100} style={StyleSheet.absoluteFill} />
     ),
@@ -472,7 +450,7 @@ import { StyleSheet } from 'react-native';
 </TabItem>
 </ConfigTabs>
 
-When using `BlurView`, make sure to set `position: 'absolute'` in `tabBarStyle` as well. You'd also need to use [`useBottomTabBarHeight`](#usebottomtabbarheight) to add bottom padding to your content.
+When using `BlurView`, make sure to set [`tabBarTransparent`](#tabbartransparent) as well. You'd also need to use [`useBottomTabBarHeight`](#usebottomtabbarheight) to add bottom padding to your content.
 
 ![Tab bar background](/assets/navigators/bottom-tabs/tab-bar-background.png)
 
@@ -834,7 +812,7 @@ The bottom tab navigator exports the following hooks:
 
 #### `useBottomTabBarHeight`
 
-This hook returns the height of the bottom tab bar. By default, the screen content doesn't go under the tab bar. However, if you want to make the tab bar absolutely positioned and have the content go under it (e.g. to show a blur effect), it's necessary to adjust the content to take the tab bar height into account.
+This hook returns the height of the bottom tab bar. By default, the screen content doesn't go under the tab bar. However, if you use [`tabBarTransparent`](#tabbartransparent) and have the content go under it (e.g. to show a blur effect), it's necessary to adjust the content to take the tab bar height into account.
 
 Example:
 

@@ -168,7 +168,9 @@ Use this prop to have visible shadows during transitions. Defaults to `true`.
 
 #### `cardOverlayEnabled`
 
-Use this prop to have a semi-transparent dark overlay visible under the card during transitions. Defaults to `true` on Android and `false` on iOS.
+Use this prop to have a semi-transparent dark overlay visible under the card during transitions.
+
+Defaults to `false` for [`presentation: 'transparentModal'`](#presentation). For other presentations, defaults to `true` on Android and depends on the transition style on iOS.
 
 #### `cardOverlay`
 
@@ -255,7 +257,7 @@ Interpolated styles for various parts of the header. Refer the [Animations secti
 
 #### `keyboardHandlingEnabled`
 
-If `false`, the keyboard will NOT automatically dismiss when navigating to a new screen from this screen. Defaults to `true`.
+Whether to manage text input focus and dismiss the keyboard when navigating away from the screen. Defaults to `true`.
 
 #### `detachPreviousScreen`
 
