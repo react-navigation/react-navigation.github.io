@@ -169,7 +169,8 @@
         "navigation-state",
         "custom-routers",
         "custom-navigators",
-        "standard-navigator"
+        "standard-navigator",
+        "framework-integrations"
       ]
     },
     {
