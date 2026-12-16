@@ -121,13 +121,16 @@ Linking is automatic from React Native 0.60, so if you have linked the library m
 react-native unlink react-native-gesture-handler
 ```
 
-If you're testing on iOS and use Mac, make sure you have run `pod install` in the `ios/` folder:
+If you're testing on iOS on a Mac,
 
-```bash
-cd ios
-pod install
-cd ..
-```
+- If you use [Swift Package Manager](https://docs.swift.org/latest/documentation/packagemanagerdocs/), rebuild the app in Xcode. Run `npx react-native spm update` if you upgraded React Native or the build reports a framework mismatch.
+- If you use [CocoaPods](https://cocoapods.org/), run `pod install` in the `ios/` folder:
+
+  ```bash
+  cd ios
+  pod install
+  cd ..
+  ```
 
 Now rebuild the app and test on your device or simulator.
 
@@ -141,13 +144,16 @@ Linking is automatic from React Native 0.60, so if you have linked the library m
 react-native unlink react-native-safe-area-context
 ```
 
-If you're testing on iOS and use Mac, make sure you have run `pod install` in the `ios/` folder:
+If you're testing on iOS on a Mac,
 
-```bash
-cd ios
-pod install
-cd ..
-```
+- If you use [Swift Package Manager](https://docs.swift.org/latest/documentation/packagemanagerdocs/), rebuild the app in Xcode. Run `npx react-native spm update` if you upgraded React Native or the build reports a framework mismatch.
+- If you use [CocoaPods](https://cocoapods.org/), run `pod install` in the `ios/` folder:
+
+  ```bash
+  cd ios
+  pod install
+  cd ..
+  ```
 
 Now rebuild the app and test on your device or simulator.
 
@@ -167,13 +173,16 @@ If you're not using Expo managed workflow, install the package:
 npm install react-native-screens
 ```
 
-If you're testing on iOS and use Mac, make sure you have run `pod install` in the `ios/` folder:
+If you're testing on iOS on a Mac,
 
-```bash
-cd ios
-pod install
-cd ..
-```
+- If you use [Swift Package Manager](https://docs.swift.org/latest/documentation/packagemanagerdocs/), rebuild the app in Xcode. Run `npx react-native spm update` if you upgraded React Native or the build reports a framework mismatch.
+- If you use [CocoaPods](https://cocoapods.org/), run `pod install` in the `ios/` folder:
+
+  ```bash
+  cd ios
+  pod install
+  cd ..
+  ```
 
 Now rebuild the app and test on your device or simulator.
 
@@ -219,13 +228,16 @@ And then run:
 yarn
 ```
 
-If you're on iOS and not using Expo managed workflow, also run:
+If you're on iOS and not using Expo managed workflow,
 
-```bash
-cd ios
-pod install
-cd ..
-```
+- If you use [Swift Package Manager](https://docs.swift.org/latest/documentation/packagemanagerdocs/), rebuild the app in Xcode. Run `npx react-native spm update` if you upgraded React Native or the build reports a framework mismatch.
+- If you use [CocoaPods](https://cocoapods.org/), run `pod install` in the `ios/` folder:
+
+  ```bash
+  cd ios
+  pod install
+  cd ..
+  ```
 
 Now rebuild the app and test on your device or simulator.
 
@@ -247,13 +259,16 @@ npm install react-native-reanimated react-native-worklets
 
 Then follow the [Reanimated installation guide](https://docs.swmansion.com/react-native-reanimated/docs/fundamentals/getting-started) to configure the Reanimated Babel plugin.
 
-If you're testing on iOS and use Mac, make sure you have run `pod install` in the `ios/` folder:
+If you're testing on iOS on a Mac,
 
-```bash
-cd ios
-pod install
-cd ..
-```
+- If you use [Swift Package Manager](https://docs.swift.org/latest/documentation/packagemanagerdocs/), rebuild the app in Xcode. Run `npx react-native spm update` if you upgraded React Native or the build reports a framework mismatch.
+- If you use [CocoaPods](https://cocoapods.org/), run `pod install` in the `ios/` folder:
+
+  ```bash
+  cd ios
+  pod install
+  cd ..
+  ```
 
 After changing the Babel configuration or installing native dependencies, clear Metro's cache and rebuild the app.
 
@@ -306,7 +321,9 @@ export default function App() {
 
 ## I get the warning "Non-serializable values were found in the navigation state"
 
-This can happen if you are passing non-serializable values such as class instances, functions etc. in params. React Navigation warns you in this case because this can break other functionality such [state persistence](state-persistence.md), [deep linking](deep-linking.md), [web support](web-support.md) etc.
+This can happen if you are passing non-serializable values such as class instances, functions etc. in params. React Navigation warns you in this case because this can break other functionality such as [state persistence](state-persistence.md), [deep linking](deep-linking.md), and [web support](web-support.md).
+
+If you pass a value that can be converted to and from a string (such as a `Date`), you can configure `stringify` and `parse` for that param in your [linking config](configuring-links.md) so state persistence and linking handle it.
 
 Example of some use cases for passing functions in params are the following:
 

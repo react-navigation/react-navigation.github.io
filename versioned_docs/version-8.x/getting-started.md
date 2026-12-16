@@ -39,7 +39,7 @@ Next, install the dependencies used by most navigators: [`react-native-screens`]
 In your project directory, run:
 
 ```bash
-npx expo install react-native-screens react-native-safe-area-context @callstack/liquid-glass
+npx expo install react-native-screens react-native-safe-area-context
 ```
 
 This will install versions of these libraries that are compatible with your Expo SDK version.
@@ -50,14 +50,17 @@ This will install versions of these libraries that are compatible with your Expo
 In your project directory, run:
 
 ```bash npm2yarn
-npm install react-native-screens react-native-safe-area-context @callstack/liquid-glass
+npm install react-native-screens react-native-safe-area-context
 ```
 
-If you're on a Mac and developing for iOS, install the pods via [Cocoapods](https://cocoapods.org/) to complete the linking:
+If you're on a Mac and developing for iOS,
 
-```bash
-npx pod-install ios
-```
+- If you use [Swift Package Manager](https://docs.swift.org/latest/documentation/packagemanagerdocs/), you don't need an extra step.
+- If you use [CocoaPods](https://cocoapods.org/), install the pods:
+
+  ```bash
+  npx pod-install ios
+  ```
 
 #### Configuring `react-native-screens` on Android
 

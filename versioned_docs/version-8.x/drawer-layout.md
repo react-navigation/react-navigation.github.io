@@ -57,7 +57,7 @@ After installation, configure the Reanimated Babel Plugin in your project follow
 </TabItem>
 </FrameworkTabs>
 
-If you're on a Mac and developing for iOS, you also need to install [pods](https://cocoapods.org/) to complete the linking.
+If you use [CocoaPods](https://cocoapods.org/) on a Mac for iOS development, install the pods to complete the linking:
 
 ```bash
 npx pod-install ios

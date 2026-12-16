@@ -42,12 +42,6 @@ Previously, many navigators worked without `react-native-screens`, but now it's 
 
 If you're using Expo, you can install compatible versions of these dependencies with `expo install`.
 
-Additionally, React Navigation now uses [`@callstack/liquid-glass`](https://github.com/callstack/liquid-glass) to implement liquid glass effect on iOS 26. So make sure to install it:
-
-```bash npm2yarn
-npm install @callstack/liquid-glass
-```
-
 :::warning
 
 [Expo Go](https://expo.dev/go) doesn't support React Navigation 8. So you need to create a [development build](https://docs.expo.dev/development/introduction/) of your app to use React Navigation 8 with Expo.
@@ -333,6 +327,38 @@ createBottomTabNavigator({
 
 </TabItem>
 </ConfigTabs>
+
+#### Tab bar layout and animation APIs in Bottom Tabs have been renamed
+
+Since the tab bar can be positioned on any side (`bottom`, `top`, `left`, or `right`), the APIs exported from `@react-navigation/bottom-tabs` have been renamed:
+
+- `useBottomTabBarHeight` -> `useTabBarHeight`
+- `BottomTabBarHeightContext` -> `TabBarLayoutContext`
+- `BottomTabBarHeightCallbackContext` -> `TabBarLayoutCallbackContext`
+- `useBottomTabAnimation` -> `useTabAnimation`
+
+`TabBarLayoutContext` now contains `{ width: number, height: number }` instead of a number for height, and `TabBarLayoutCallbackContext` provides a callback taking `{ width: number, height: number }`.
+
+```diff lang=js
+import {
+-   useBottomTabBarHeight,
+-   BottomTabBarHeightContext,
+-   BottomTabBarHeightCallbackContext,
+-   useBottomTabAnimation,
++   useTabBarHeight,
++   TabBarLayoutContext,
++   TabBarLayoutCallbackContext,
++   useTabAnimation,
+} from '@react-navigation/bottom-tabs';
+
+- const height = useBottomTabBarHeight();
++ const height = useTabBarHeight();
+
+- const height = React.use(BottomTabBarHeightContext);
++ const layout = React.use(TabBarLayoutContext);
+```
+
+See [`useTabBarHeight`](bottom-tab-navigator.md#usetabbarheight) for more details.
 
 #### Preloaded routes in Stack have been reworked
 
@@ -1974,26 +2000,30 @@ These themes use platform colors to provide dynamic colors that adapt to the use
 
 See [Themes](themes.md#built-in-themes) for more details.
 
-### `UNSTABLE_CornerInset` component for iPadOS windowed mode
+### `UNSTABLE_LayoutRegionView` component for iOS layout regions
 
-A new `UNSTABLE_CornerInset` component has been added to handle the traffic light buttons (close, minimize, maximize) overlap in iPadOS windowed mode. It renders a spacer with the width or height of the traffic light area based on the content direction and the specified edge:
+A new `UNSTABLE_LayoutRegionView` component has been added to handle layout regions on iOS, such as safe areas, margins, readable content areas, and bars, based on UIKit's [`UIView.LayoutRegion`](https://developer.apple.com/documentation/uikit/uiview/layoutregion).
 
 ```js
-import { UNSTABLE_CornerInset } from '@react-navigation/native';
+import { UNSTABLE_LayoutRegionView } from '@react-navigation/native';
 
 function MyHeader() {
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-      <UNSTABLE_CornerInset direction="horizontal" edge="left" />
+    <UNSTABLE_LayoutRegionView
+      region="safeArea"
+      cornerAdaptation="horizontal"
+      edges={{ start: 'additive', end: 'additive' }}
+      style={{ flexDirection: 'row', alignItems: 'center' }}
+    >
       {/* rest of your content */}
-    </View>
+    </UNSTABLE_LayoutRegionView>
   );
 }
 ```
 
-It doesn't render anything on non-iPadOS platforms.
+This also handles the traffic light buttons (close, minimize, maximize) overlap in iPadOS windowed mode.
 
-Built-in components such as [`Header`](elements.md#header), [`DrawerContentScrollView`](drawer-navigator.md#providing-a-custom-drawercontent) use it internally to avoid the traffic light buttons by default.
+Built-in components such as [`Header`](elements.md#header) from `@react-navigation/elements` and [`DrawerContentScrollView`](drawer-navigator.md#providing-a-custom-drawercontent) use it internally.
 
 ### Navigation container ref now supports `__unsafe_event__`
 

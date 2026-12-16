@@ -232,8 +232,13 @@ function MyTabBar({ state, descriptors, navigation }) {
   const { colors } = useTheme();
   const { buildHref } = useLinkBuilder();
 
+  const onTabBarLayout = React.use(TabBarLayoutCallbackContext);
+
   return (
-    <View style={{ flexDirection: 'row' }}>
+    <View
+      style={{ flexDirection: 'row' }}
+      onLayout={(e) => onTabBarLayout(e.nativeEvent.layout)}
+    >
       {state.routes.map((route, index) => {
         const { options } = descriptors[route.key];
         const label =
@@ -951,37 +956,17 @@ Style object for the tab bar. You can configure styles such as background color 
 
 With `custom` implementation, this accepts any style properties. With `native` implementation, only `backgroundColor` and `shadowColor` (iOS 18 and below) are supported.
 
-To show your screen under the tab bar, you can set the `position` style to absolute (only with `custom` implementation):
+To show your screen under the tab bar, use [`tabBarTransparent`](#tabbartransparent) instead of setting the `position` style to absolute (only with `custom` implementation).
 
-<ConfigTabs>
-<TabItem value="static">
+#### `tabBarTransparent`
 
-```js
-createBottomTabNavigator({
-  screenOptions: {
-    tabBarStyle: { position: 'absolute' },
-  },
-  screens: {
-    // ...
-  },
-});
-```
+Whether the tab bar is transparent. Defaults to `false`.
 
-</TabItem>
-<TabItem value="dynamic">
+When set to `true`, the tab bar is positioned absolutely over the screen content and has a transparent background.
 
-```js
-<Tab.Navigator
-  screenOptions={{
-    tabBarStyle: { position: 'absolute' },
-  }}
->
-```
+You will also need to add a bottom padding to your content. React Navigation won't do it automatically. See [`useTabBarHeight`](#usetabbarheight) for more details.
 
-</TabItem>
-</ConfigTabs>
-
-You also might need to add a bottom margin to your content if you have an absolutely positioned tab bar. React Navigation won't do it automatically. See [`useBottomTabBarHeight`](#usebottomtabbarheight) for more details.
+Only supported with `custom` implementation.
 
 #### `tabBarBackground`
 
@@ -1003,7 +988,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 
 createBottomTabNavigator({
   screenOptions: {
-    tabBarStyle: { position: 'absolute' },
+    tabBarTransparent: true,
     tabBarBackground: () => (
       <BlurView tint="light" intensity={100} style={StyleSheet.absoluteFill} />
     ),
@@ -1025,7 +1010,7 @@ import { StyleSheet } from 'react-native';
 
 <Tab.Navigator
   screenOptions={{
-    tabBarStyle: { position: 'absolute' },
+    tabBarTransparent: true,
     tabBarBackground: () => (
       <BlurView tint="light" intensity={100} style={StyleSheet.absoluteFill} />
     ),
@@ -1036,7 +1021,7 @@ import { StyleSheet } from 'react-native';
 </TabItem>
 </ConfigTabs>
 
-When using `BlurView`, make sure to set `position: 'absolute'` in `tabBarStyle` as well. You'd also need to use [`useBottomTabBarHeight`](#usebottomtabbarheight) to add bottom padding to your content.
+When using `BlurView`, make sure to set [`tabBarTransparent`](#tabbartransparent) as well. You'd also need to use [`useTabBarHeight`](#usetabbarheight) to add bottom padding to your content.
 
 ![Tab bar background](/assets/navigators/bottom-tabs/tab-bar-background.png)
 
@@ -1507,17 +1492,17 @@ See [`jumpTo`](tab-actions.md#jumpto) for more details.
 
 The bottom tab navigator exports the following hooks:
 
-#### `useBottomTabBarHeight`
+#### `useTabBarHeight`
 
-This hook returns the height of the bottom tab bar. By default, the screen content doesn't go under the tab bar. However, if you want to make the tab bar absolutely positioned and have the content go under it (e.g. to show a blur effect), it's necessary to adjust the content to take the tab bar height into account.
+This hook returns the height of the tab bar. By default, screen content does not go under the tab bar. When you set [`tabBarTransparent`](#tabbartransparent) to `true` to show the content underneath it (e.g. to show a blur effect), it's necessary to adjust the content to take the tab bar height into account.
 
 Example:
 
 ```js
-import { useBottomTabBarHeight } from '@react-navigation/bottom-tabs';
+import { useTabBarHeight } from '@react-navigation/bottom-tabs';
 
 function MyComponent() {
-  const tabBarHeight = useBottomTabBarHeight();
+  const tabBarHeight = useTabBarHeight();
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: tabBarHeight }}>
@@ -1527,19 +1512,28 @@ function MyComponent() {
 }
 ```
 
-Alternatively, you can use the `BottomTabBarHeightContext` directly if you are using a class component or need it in a reusable component that can be used outside the bottom tab navigator:
+Alternatively, you can use the `TabBarLayoutContext` directly if you are using a class component or need it in a reusable component that can be used outside the bottom tab navigator:
 
 ```js
-import { BottomTabBarHeightContext } from '@react-navigation/bottom-tabs';
+import * as React from 'react';
+import { TabBarLayoutContext } from '@react-navigation/bottom-tabs';
 
-// ...
+function MyComponent() {
+  const tabBarLayout = React.use(TabBarLayoutContext);
 
-<BottomTabBarHeightContext.Consumer>
-  {tabBarHeight => (
-    /* render something */
-  )}
-</BottomTabBarHeightContext.Consumer>
+  return (
+    <ScrollView
+      contentContainerStyle={{
+        paddingTop: tabBarLayout?.height ?? 0,
+      }}
+    >
+      {/* Content */}
+    </ScrollView>
+  );
+}
 ```
+
+If you have a custom tab bar with the [`tabBar`](#tabbar) prop, make sure to call the callback from `TabBarLayoutCallbackContext` with `{ width, height }` to make the context and the hook work.
 
 ## Animations
 
