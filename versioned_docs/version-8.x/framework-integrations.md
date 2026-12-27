@@ -18,6 +18,8 @@ If you are building a framework integration, your package should use `@react-nav
 - Export a `NavigationContainer` component that adds platform-specific integrations
 - Export a `createStaticNavigation` function that can be used for the static configuration API
 
+Re-exporting the core package ensures that your framework integration, libraries for your framework that use React Navigation, and user code all reference the same instance of the package, which is necessary for the navigators to work correctly and to avoid incompatibility due to changes in the core package.
+
 For a full reference implementation, you can check the source code of the React Native integration: [`@react-navigation/native`](https://github.com/react-navigation/react-navigation/tree/main/packages/native/src) and adapt it for your platform.
 
 ## Navigation container
@@ -56,7 +58,7 @@ Here, the `navigationRef` can be used to access the navigation container ref and
 
 The core package exports a `Theme` interface and accepts a `theme` prop in `BaseNavigationContainer`.
 
-But the `Theme` interface itself doesn't define any properties, and you need to extend it with a theme type that works for your platform:
+But the `Theme` interface itself doesn't define any properties, since it depends on what your platform supports. So you need to extend it with a theme type that works for your platform:
 
 ```ts
 declare module '@react-navigation/core' {
@@ -78,7 +80,7 @@ export function NavigationContainer({ theme = DefaultTheme, ref, ...rest }) {
 }
 ```
 
-Now, your navigators and other components can access the theme via the [`useTheme`](use-theme.md) hook. The default theme is used if the user doesn't pass a theme. Without a default, `useTheme` throws an error.
+Now, your navigators and other components can access the theme via the [`useTheme`](use-theme.md) hook.
 
 ## Handling URLs
 
@@ -90,7 +92,7 @@ The core package exports various helpers for URL handling:
 - `getPathFromState` - Builds a path from a navigation state
 - `getActionFromState` - Converts a navigation state to a navigation action
 
-Your `linking` prop should accept the linking config in the [same format as `@react-navigation/native`](configuring-links.md). This is important since the static configuration relies on linking configuration for type inference.
+Your `linking` prop should accept the linking config in the [same format as `@react-navigation/native`](configuring-links.md). The static configuration relies on linking configuration for type inference. So this is important to make the runtime behavior consistent with the types.
 
 Typically, deep links are handled as follows:
 
@@ -196,7 +198,7 @@ Here, `getInitialURL`, `extractPathFromURL` and `subscribeToURLChanges` are plac
 - `extractPathFromURL` - Gets the path from a URL by stripping the prefix (e.g. `myapp://` or `https://example.com`)
 - `subscribeToURLChanges` - Subscribes to URL changes while the app is running and returns a function to unsubscribe
 
-The example also skips URL handling when `linking.enabled` is `false`. The [static configuration](#static-configuration) passes this value when the user disables linking, so your container needs to respect it.
+The specific implementation depends on your platform. For example, on React Native, the `Linking.getInitialURL` method is async, which requires handling a promise and supporting a placeholder component. But if your platform provides a synchronous way to get the initial URL, it will result in a simpler API and implementation.
 
 ### Keeping the URL in sync
 
