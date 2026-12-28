@@ -521,7 +521,7 @@ We have removed all of the previously deprecated APIs. These APIs were deprecate
     - `labelStyle` - use `tabBarLabelStyle` option instead
     - `iconStyle` - use `tabBarIconStyle` option instead
     - `tabStyle` - use `tabBarItemStyle` option instead
-    - `labelPosition` and `adapative` - use `tabBarLabelPosition` option instead
+    - `labelPosition` and `adaptive` - use `tabBarLabelPosition` option instead
     - `tabBarVisible` - use `display: 'none'` `tabBarStyle` option instead
 - `@react-navigation/material-top-tabs`
   - Removed `swipeEnabled` prop - use `swipeEnabled` option instead
